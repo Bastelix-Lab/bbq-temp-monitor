@@ -1,0 +1,104 @@
+###############################################################################
+# BBQ Temp Monitor Dashboard - by Bastelix-Lab
+#
+# Installation:
+# 1. In Home Assistant -> Einstellungen -> Dashboards -> Dashboard hinzufuegen
+# 2. Dashboard oeffnen -> Bearbeiten (Stift) -> Raw-Konfigurationseditor (3 Punkte)
+# 3. Inhalt dieser Datei einfuegen
+#
+# Die Entity-IDs basieren auf der MAC-Adresse des ESP32.
+# Nach dem ersten Connect pruefen unter Einstellungen -> Geraete -> "inkbird-ibt2x"
+# und ggf. die entity_id unten anpassen.
+###############################################################################
+
+views:
+  - title: BBQ Temp Monitor
+    icon: mdi:grill
+    type: sections
+    sections:
+      # ---- Temperaturen ----
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: BBQ Temp Monitor
+            heading_style: title
+            icon: mdi:thermometer-lines
+
+          - type: gauge
+            entity: sensor.inkbird_ibt2x_probe_1
+            name: Probe 1
+            min: 0
+            max: 300
+            needle: true
+            unit: "\u00B0C"
+            severity:
+              green: 0
+              yellow: 150
+              red: 220
+            segments:
+              - from: 0
+                color: "#34d399"
+              - from: 50
+                color: "#a78bfa"
+              - from: 150
+                color: "#f59e0b"
+              - from: 220
+                color: "#f87171"
+
+          - type: gauge
+            entity: sensor.inkbird_ibt2x_probe_2
+            name: Probe 2
+            min: 0
+            max: 300
+            needle: true
+            unit: "\u00B0C"
+            severity:
+              green: 0
+              yellow: 150
+              red: 220
+            segments:
+              - from: 0
+                color: "#34d399"
+              - from: 50
+                color: "#a78bfa"
+              - from: 150
+                color: "#f59e0b"
+              - from: 220
+                color: "#f87171"
+
+      # ---- Verlauf ----
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: Temperaturverlauf
+            heading_style: subtitle
+            icon: mdi:chart-line
+
+          - type: history-graph
+            hours_to_show: 6
+            entities:
+              - entity: sensor.inkbird_ibt2x_probe_1
+                name: Probe 1
+              - entity: sensor.inkbird_ibt2x_probe_2
+                name: Probe 2
+
+      # ---- Status ----
+      - type: grid
+        cards:
+          - type: heading
+            heading: Gateway Status
+            heading_style: subtitle
+            icon: mdi:access-point
+
+          - type: entities
+            entities:
+              - entity: sensor.inkbird_ibt2x_batterie
+                name: Batterie
+                icon: mdi:battery-bluetooth
+
+          - type: markdown
+            content: >
+              **ESP32 Webinterface:**
+              [Einstellungen oeffnen](http://inkbird-ibt2x.local)

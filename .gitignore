@@ -1,0 +1,35 @@
+# PlatformIO
+.pio/
+.vscode/
+*.bin
+
+# Flutter / Dart
+app/build/
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/.packages
+app/.pub-cache/
+app/.pub/
+
+# Android
+app/android/.gradle/
+app/android/.kotlin/
+app/android/local.properties
+app/android/gradlew
+app/android/gradlew.bat
+app/android/gradle/wrapper/gradle-wrapper.jar
+app/android/captures/
+app/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+app/android/key.properties
+*.jks
+*.keystore
+google-services.json
+*.apk
+*.aab
+
+# Editor / OS
+.idea/
+*.iml
+*.swp
+.DS_Store
